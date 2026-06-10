@@ -1,0 +1,422 @@
+/* ============================================================
+   Social Analytics Dashboard — Styles
+   Author : Gyanendra Singh
+   GitHub : https://github.com/sgyanendra2022
+   © 2025 Gyanendra Singh. All Rights Reserved.
+   Unauthorized copying or redistribution is prohibited.
+   ============================================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    
+}
+
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        .overlay.hidden {
+            display: none;
+        }
+
+        .popup {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.4s ease-out;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 28px;
+            color: #999;
+            cursor: pointer;
+            background: none;
+            border: none;
+            transition: color 0.3s;
+        }
+
+        .close-btn:hover {
+            color: #333;
+        }
+
+        .popup-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .popup h1 {
+            color: #333;
+            font-size: 32px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .popup p {
+            color: #666;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .popup-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 16px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            font-weight: 600;
+        }
+
+        .popup-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .content {
+            color: white;
+            text-align: center;
+        }
+
+        .content h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .content p {
+            font-size: 20px;
+            opacity: 0.9;
+        }
+
+body {
+    font-family: 'Inter', sans-serif; /* Preferred font */
+    background-color: #f8f9fa; /* Light grey default background */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding-top: 20px; /* Space from the top */
+    position: relative; /* Not strictly needed now, but good for potential future elements */
+}
+
+
+/* --- Common Component Styling --- */
+.container-fluid {
+    width: 100%;
+    max-width: 1200px; /* Optional: constrain max width for large screens */
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 15px; /* Add some horizontal padding */
+    flex-grow: 1; /* Allows it to take up available vertical space */
+}
+
+.card { 
+    border-radius: 0.75rem; 
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1); 
+    transition: transform 0.2s; 
+    border: none;
+}
+.card:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* --- Header/Jumbotron Styling --- */
+.jumbotron { 
+    background: linear-gradient(135deg, #1d2b64, #f8c9c9); 
+    color: white; 
+    padding: 2.5rem 3rem; 
+    border-radius: 15px; 
+    margin-bottom: 30px;
+    width: 100%;
+}
+.jumbotron h1 {
+    font-weight: 700;
+}
+
+/* --- Search Bar Styling --- */
+.search-bar-container { 
+    background-color: #ffffff; 
+    padding: 20px; 
+    border-radius: 15px; 
+    margin-bottom: 30px; 
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); 
+    display: flex;
+    align-items: center;
+}
+.search-bar-container input {
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    padding: 10px 15px;
+    transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+}
+.search-bar-container input:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.2);
+}
+.search-bar-container button {
+    border-radius: 8px;
+    font-weight: 600;
+    padding: 10px 20px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+/* --- Metric Card Styling --- */
+.metric-card-total-posts { 
+    background-color: #007bff; 
+    color: white; 
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.3);
+}
+.metric-card-total-engagement { 
+    background-color: #28a745; 
+    color: white; 
+    box-shadow: 0 4px 10px rgba(40, 167, 69, 0.3);
+}
+.metric-card-positive-rate { 
+    background-color: #17a2b8; 
+    color: white; 
+    box-shadow: 0 4px 10px rgba(23, 162, 184, 0.3);
+}
+.card-body h5 {
+    opacity: 0.8;
+    font-size: 1rem;
+}
+.card-body h2 {
+    font-size: 2.5rem;
+    margin-top: 10px;
+}
+
+/* --- Chart Specific Styling --- */
+#sentimentChart, #timeSeriesChart {
+    max-height: 400px; 
+}
+
+/* --- Table Styling --- */
+.card-header {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e0e0e0;
+    font-weight: 600;
+    font-size: 1.1rem;
+    border-radius: 12px 12px 0 0 !important;
+}
+.table thead th {
+    background-color: #343a40; 
+    color: white;
+    position: sticky; 
+    top: 0;
+    z-index: 10;
+}
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: #f7f7f7;
+}
+.table-hover tbody tr:hover {
+    background-color: #e9ecef;
+    cursor: pointer;
+}
+.table-responsive {
+    border-radius: 0 0 12px 12px;
+    overflow-x: hidden; 
+}
+.text-success strong { color: #28a745 !important; }
+.text-danger strong { color: #dc3545 !important; }
+.text-secondary strong { color: #6c757d !important; }
+
+/* --- Loading Indicator Styling --- */
+.loading-spinner {
+    display: inline-block;
+    width: 60px;
+    height: 60px;
+    border: 5px solid #ccc;
+    border-radius: 50%;
+    border-top-color: #007bff;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* --- Popup/Overlay Styling --- */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease-in;
+}
+
+.overlay.hidden {
+    display: none;
+}
+
+.popup {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: slideIn 0.4s ease-out;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    color: #999;
+    cursor: pointer;
+    background: none;
+    border: none;
+    transition: color 0.3s;
+}
+
+.close-btn:hover {
+    color: #333;
+}
+
+.popup-icon {
+    font-size: 60px;
+    margin-bottom: 20px;
+}
+
+.popup h1 {
+    color: #333;
+    font-size: 32px;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.popup p {
+    color: #666;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.popup-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 16px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    font-weight: 600;
+}
+
+.popup-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* --- Footer Styling --- */
+.footer {
+    background-color: #343a40; /* Dark background similar to Image 2 */
+    color: #f8f9fa; /* Light text */
+    padding: 1.5rem 0;
+    margin-top: 40px; /* Space above footer */
+    width: 100%;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.footer .text-muted {
+    color: #ced4da !important; /* Lighter muted text */
+}
+
+.footer-links a {
+    color: #adb5bd; /* Lighter link color */
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-links a:hover {
+    color: #ffffff; /* White on hover */
+    text-decoration: underline;
+}
